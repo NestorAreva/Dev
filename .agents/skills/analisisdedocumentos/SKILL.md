@@ -91,7 +91,6 @@ Reglas:
 ## 3. Extraer reglas de negocio
 
 Clasificar:
-
 - Validaciones.
 - Restricciones.
 - Cálculos.
