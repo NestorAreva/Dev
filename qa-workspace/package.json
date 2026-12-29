@@ -1,0 +1,16 @@
+{
+  "name": "qa-workspace",
+  "version": "1.0.0",
+  "description": "Página local para explorar dos skills y dos agentes de QA, adjuntar documentos y preparar una solicitud para Copilot en VS Code. No ejecuta los agentes ni genera archivos por sí misma.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@github/copilot-sdk": "^1.0.34"
+  }
+}

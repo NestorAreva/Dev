@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#303633">
+  <title>QA Workspace</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">Q<span>✦</span></span>
+        <span>QA <strong>Workspace</strong><small>Tu espacio de calidad</small></span>
+      </a>
+      <div class="sidebar-label">ESPACIO DE TRABAJO</div>
+      <a class="nav-link active" href="#flujos"><span>▦</span> Flujos de trabajo</a>
+      <a class="nav-link" href="#preparar"><span>↗</span> Preparar solicitud</a>
+      <a class="nav-link" href="#descargas"><span>↓</span> Descargas</a>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <div><strong>Entorno local</strong><small>Tus archivos quedan en tu equipo</small></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar"><span>Workspace <span class="chevron">/</span> <strong>Flujos de trabajo</strong></span><span class="top-badge"><span></span> Entorno local</span></header>
+      <div class="content">
+        <div class="eyebrow"><span>✦</span> TU ASISTENTE DE CALIDAD</div>
+        <h1>Requisitos a <span>calidad.</span></h1>
+        <p class="intro">Selecciona lo que necesitas, adjunta tus documentos y prepara una solicitud para continuar el trabajo en Copilot.</p>
+
+        <div class="section-heading" id="flujos">
+          <div><h2>¿Qué quieres hacer hoy?</h2><p>Elige uno o varios. Si seleccionas varios, se ejecutan en cadena en el orden mostrado.</p></div>
+          <span class="count">2 SKILLS · 2 AGENTES</span>
+        </div>
+
+        <div class="cards" role="group" aria-label="Flujos de trabajo">
+          <button type="button" class="flow-card selected" data-flow="analysis" aria-pressed="true">
+            <span class="card-top"><span class="icon icon-blue">⌕</span><span class="pill blue">SKILL</span></span>
+            <span class="card-title">Analizar documentos <span class="arrow">↗</span></span>
+            <span class="card-description">Extrae requisitos, reglas de negocio, riesgos y condiciones de prueba.</span>
+            <span class="card-footer">analisisdedocumentos <span>→</span></span>
+          </button>
+          <button type="button" class="flow-card" data-flow="cases" aria-pressed="false">
+            <span class="card-top"><span class="icon icon-purple">▤</span><span class="pill purple">AGENTE</span></span>
+            <span class="card-title">Crear casos de prueba <span class="arrow">↗</span></span>
+            <span class="card-description">Diseña casos trazables y genera un Excel compatible con Azure DevOps.</span>
+            <span class="card-footer">creadortestcases <span>→</span></span>
+          </button>
+          <button type="button" class="flow-card" data-flow="ambiguity" aria-pressed="false">
+            <span class="card-top"><span class="icon icon-orange">◇</span><span class="pill purple">AGENTE</span></span>
+            <span class="card-title">Revisar ambigüedades <span class="arrow">↗</span></span>
+            <span class="card-description">Convierte los hallazgos del análisis en un informe ejecutivo en Word.</span>
+            <span class="card-footer">analizador de ambigüedades <span>→</span></span>
+          </button>
+          <button type="button" class="flow-card" data-flow="azure" aria-pressed="false">
+            <span class="card-top"><span class="icon icon-green">⇧</span><span class="pill blue">SKILL</span></span>
+            <span class="card-title">Vincular en Azure <span class="arrow">↗</span></span>
+            <span class="card-description">Conoce la skill que vincula casos existentes a una historia de usuario.</span>
+            <span class="card-footer">creaciondehistoriadeusuario <span>→</span></span>
+          </button>
+        </div>
+
+        <section class="builder" id="preparar" aria-labelledby="builder-title">
+          <div class="builder-header">
+            <div class="builder-icon">✦</div>
+            <div><div class="step-label">CONFIGURA TU SOLICITUD</div><h2 id="builder-title">Crear casos de prueba</h2><p id="builder-description"></p></div>
+            <span class="builder-number">01 <span>/ 02</span></span>
+          </div>
+          <div id="form-area">
+            <p id="chain-summary" class="chain-summary" hidden></p>
+            <div id="azure-fields" class="field" hidden>
+              <label for="plan" class="field-label">URL del Test Plan de Azure DevOps <span class="required">Obligatorio</span></label>
+              <input id="plan" type="url" placeholder="https://dev.azure.com/organizacion/proyecto/_testPlans/...">
+              <label for="story" id="story-label" class="field-label story-label">Nombre de la Historia de Usuario <span class="required">Obligatorio</span></label>
+              <input id="story" type="text" placeholder="Nombre de la historia">
+            </div>
+            <div id="cases-fields" class="field" hidden>
+              <label for="area-path" class="field-label">Area Path <span class="required">Obligatorio</span></label>
+              <input id="area-path" type="text" placeholder="Ejemplo: UI\Apps Team">
+              <label for="assigned-to" class="field-label">Assigned To <span class="required">Obligatorio</span></label>
+              <input id="assigned-to" type="text" placeholder="Ejemplo: Nombre Apellido &lt;correo@dominio.com&gt;">
+              <label for="tags" class="field-label">Tags <span class="optional">Opcional</span></label>
+              <input id="tags" type="text" placeholder="Ejemplo: regresion; apps">
+            </div>
+            <div id="source-group" class="field">
+              <label for="source">¿Qué tipo de documento tienes?</label>
+              <select id="source">
+                <option value="functional" title="Adjuntas la fuente de la verdad y los documentos oficiales. Primero se ejecuta analisisdedocumentos para construir la Base de Pruebas y después se generan los casos.">Fuente de la verdad — analizar primero</option>
+                <option value="official" title="Adjuntas documentos oficiales. Primero se ejecuta analisisdedocumentos para construir la Base de Pruebas y después se generan los casos.">Documento oficial — analizar primero</option>
+                <option value="both" title="Adjuntas la fuente de la verdad y los documentos oficiales juntos. Primero se ejecuta analisisdedocumentos para construir la Base de Pruebas y después se generan los casos.">Fuente de la verdad y documento oficial — analizar primero</option>
+                <option value="basis" title="Adjuntas una Base de Pruebas ya generada por analisisdedocumentos o un XLSX de test cases que ya existen. Con la base se generan los casos; con el XLSX no se generan casos nuevos. Marca la casilla si quieres crearlos en Azure DevOps.">Adjuntar base de pruebas o test cases existentes</option>
+              </select>
+              <p class="field-help" id="source-help"></p>
+            </div>
+            <div id="create-azure-group" class="field" hidden>
+              <label for="create-azure"><input id="create-azure" type="checkbox"> Crear los casos en Azure DevOps</label>
+              <p class="field-help">Si la marcas, indica el Test Plan y la Historia; los casos faltantes se crean y vinculan en Azure DevOps.</p>
+            </div>
+            <div id="files-group" class="field">
+              <label for="files" class="field-label">Adjunta tus archivos <span class="required">Obligatorio</span></label>
+              <label class="upload" for="files">
+                <span class="upload-icon">↑</span>
+                <span><strong>Selecciona tus archivos</strong><small id="upload-help">PDF, DOCX o TXT · hasta 10 archivos de 10 MB cada uno</small></span>
+                <span class="browse">Explorar</span>
+              </label>
+              <input id="files" type="file" accept=".pdf,.docx,.txt,.md,.xlsx" multiple>
+              <ul id="file-list" class="file-list"></ul>
+            </div>
+            <div class="notice"><span>ⓘ</span><p><strong>Una solicitud, no una ejecución automática.</strong> Los archivos se guardan en este equipo. Copia la solicitud y envíala a Copilot en VS Code, con acceso a esta carpeta.</p></div>
+            <div id="loader" class="loader" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><span>Guardando archivos y preparando la solicitud…</span></div>
+            <div class="form-actions"><span>Los documentos no se envían a Azure desde esta página.</span><button type="button" id="prepare" class="primary">Preparar solicitud <span>→</span></button></div>
+          </div>
+          <div id="azure-info" class="azure-info" hidden>
+            <p>Sube un XLSX de Test Cases para Azure DevOps. La skill crea en Azure DevOps los casos que falten dentro de la suite de la Historia de Usuario y los vincula a ella. Reutiliza los que ya existan. Requiere la variable de entorno de usuario <code>ADO_PAT</code>.</p>
+          </div>
+          <p id="error" class="error" role="alert" hidden></p>
+        </section>
+
+        <section id="result" class="result" hidden aria-labelledby="result-title">
+          <div class="result-heading"><div><div class="step-label">LISTO PARA CONTINUAR</div><h2 id="result-title">Tu solicitud para Copilot</h2><p>Revisa el contenido y pégalo en el chat de Copilot en VS Code.</p></div><span class="builder-number">02 <span>/ 02</span></span></div>
+          <label for="prompt" class="sr-only">Solicitud preparada</label>
+          <textarea id="prompt" readonly rows="12"></textarea>
+          <div class="result-actions"><span id="copy-status" role="status"></span><div class="result-buttons"><button type="button" class="secondary" id="copy">Copiar solicitud <span>⧉</span></button><button type="button" class="primary" id="run">Ejecutar selección <span>▶</span></button></div></div>
+          <div id="run-panel" class="run-panel" hidden>
+            <div id="run-loader" class="loader" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><span id="run-status"></span></div>
+            <ol id="run-log" class="run-log"></ol>
+          </div>
+        </section>
+        <section class="downloads" id="descargas" aria-labelledby="downloads-title">
+          <div class="section-heading">
+            <div><h2 id="downloads-title">Descargas</h2><p>Último XLSX de casos de prueba y último informe de ambigüedades. Cada análisis reemplaza el archivo anterior.</p></div>
+            <button type="button" class="secondary" id="refresh-downloads">Actualizar</button>
+          </div>
+          <div id="downloads-loader" class="loader" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><span>Cargando descargas…</span></div>
+          <div id="downloads-groups"></div>
+          <p id="downloads-empty" class="field-help" hidden>Aún no hay archivos generados. Ejecuta el agente correspondiente y vuelve a actualizar.</p>
+          <p id="downloads-error" class="error" role="alert" hidden></p>
+        </section>
+        <footer>Hecho para equipos que construyen con calidad. <span>QA WORKSPACE · LOCAL</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
