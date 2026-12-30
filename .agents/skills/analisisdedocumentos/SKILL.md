@@ -37,7 +37,6 @@ La información producida servirá como entrada para un agente posterior encarga
 ✅ Preparar la información para un generador de casos.
 
 # FUERA DE ALCANCE
-
 ❌ Generar casos de prueba.
 
 ❌ Generar pasos de prueba.
